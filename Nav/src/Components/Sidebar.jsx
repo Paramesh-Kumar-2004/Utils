@@ -20,7 +20,7 @@ const Sidebar = () => {
     const goOne = useCallback(() => { navigate("/one"); setMenuOpen(false) }, [navigate])
     const goTwo = useCallback(() => { navigate("/two"); setMenuOpen(false) }, [navigate])
     const goThree = useCallback(() => { navigate("/three"); setMenuOpen(false) }, [navigate])
-    
+
     const goFour = useCallback(() => { navigate("/four"); setMenuOpen(false) }, [navigate])
     const goFive = useCallback(() => { navigate("/five"); setMenuOpen(false) }, [navigate])
     const goSix = useCallback(() => { navigate("/six"); setMenuOpen(false) }, [navigate])
@@ -123,29 +123,29 @@ const Sidebar = () => {
 
                             <div
                                 onClick={() => {
-                                    goAllF2WTournaments();
+                                    goFour();
                                     setTwoDesktopOpen(false)
                                 }}
                                 className='font-semibold text-lg cursor-pointer hover:scale-110 duration-300 transition-all'>
-                                One
+                                Four
                             </div>
 
                             <div
                                 onClick={() => {
-                                    goAllF2WTournaments();
+                                    goFive();
                                     setTwoDesktopOpen(false)
                                 }}
                                 className='font-semibold text-lg cursor-pointer hover:scale-110 duration-300 transition-all'>
-                                Two
+                                Five
                             </div>
 
                             <div
                                 onClick={() => {
-                                    goAllF2WTournaments();
+                                    goSix();
                                     setTwoDesktopOpen(false)
                                 }}
                                 className='font-semibold text-lg cursor-pointer hover:scale-110 duration-300 transition-all'>
-                                Three
+                                Six
                             </div>
 
                         </div>
@@ -181,14 +181,12 @@ const Sidebar = () => {
             {menuOpen && (
                 <div className="flex min-[600px]:hidden flex-col bg-[#06344d] border-t border-sky-900 pb-4 px-4 gap-1">
 
-
                     <div
                         onClick={goDashboard}
                         className='font-semibold text-lg cursor-pointer py-2 border-b border-sky-900'
                     >
                         Dashboard
                     </div>
-
 
                     <div>
                         <button
@@ -214,23 +212,30 @@ const Sidebar = () => {
                             onClick={() => setGroup2Open((prev) => !prev)}
                             className='w-full text-left font-semibold text-lg cursor-pointer py-2 border-b border-sky-900 flex justify-between items-center'
                         >
-                            Follow To Win
+                            Group 2
                             <span className={`transition-transform duration-300 ${group2Open ? 'rotate-180' : ''}`}>▾</span>
                         </button>
                         {group2Open && (
                             <div className='flex flex-col gap-2 pl-4 pt-2 pb-1'>
-                                {canViewDashboard && (
-                                    <div onClick={goAllF2WTournaments} className='font-semibold text-[16px] cursor-pointer py-1'>All</div>
-                                )}
-                                {creatorAccess && (
-                                    <div onClick={goTwoFTW} className={`font-semibold text-[16px] cursor-pointer py-1`}>Create</div>
-                                )}
-                                <div onClick={goFollowToWinMatches} className='font-semibold text-[16px] cursor-pointer py-1'>F2W Tournaments</div>
-                                <div onClick={goF2WJoined} className={`font-semibold text-[16px] cursor-pointer py-1`}>Joined Tournaments</div>
-                                {creatorAccess && (
-                                    <div onClick={goF2WMyTournaments} className={`font-semibold text-[16px] cursor-pointer py-1`}>My Tournaments</div>
-                                )}
-                                <div onClick={HandleLogout} className={`font-semibold text-[16px] cursor-pointer py-1 ${isAuth && "hidden"}`}>Login</div>
+
+                                <div
+                                    onClick={goFour}
+                                    className='font-semibold text-[16px] cursor-pointer py-1'>
+                                    Four
+                                </div>
+
+                                <div
+                                    onClick={goFive}
+                                    className='font-semibold text-[16px] cursor-pointer py-1'>
+                                    Five
+                                </div>
+
+                                <div
+                                    onClick={goSix}
+                                    className='font-semibold text-[16px] cursor-pointer py-1'>
+                                    Six
+                                </div>
+
                             </div>
                         )}
                     </div>

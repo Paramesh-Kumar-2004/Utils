@@ -7,6 +7,7 @@ import Loader from './Components/Loader'
 
 // ⚡ Lazy loaded — each page is a separate chunk, not bundled at startup
 const Home = lazy(() => import('./Pages/Home'))
+const Dashboard = lazy(() => import('./Pages/Dashboard'))
 
 const NotFound = lazy(() => import('./Pages/NotFound'))
 
@@ -25,6 +26,7 @@ const App = () => {
                 <Routes>
 
                     <Route path='/' element={<Home />} />
+                    <Route path='/dashboard' element={<Dashboard />} />
 
                     <Route path="*" element={<NotFound />} />
 
