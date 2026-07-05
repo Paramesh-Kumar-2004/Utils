@@ -4,8 +4,11 @@ import { ToastContainer } from 'react-toastify'
 import Loader from './Components/Loader'
 
 
+
 // ⚡ Lazy loaded — each page is a separate chunk, not bundled at startup
 const Home = lazy(() => import('./Pages/Home'))
+
+const NotFound = lazy(() => import('./Pages/NotFound'))
 
 
 const App = () => {
@@ -23,7 +26,10 @@ const App = () => {
 
                     <Route path='/' element={<Home />} />
 
+                    <Route path="*" element={<NotFound />} />
+
                 </Routes>
+
 
             </Suspense>
 

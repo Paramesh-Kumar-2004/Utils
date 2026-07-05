@@ -8,26 +8,25 @@ const Sidebar = () => {
 
     const navigate = useNavigate()
     const [menuOpen, setMenuOpen] = useState(false)
-    const [tournamentOpen, setTournamentOpen] = useState(false)
-    const [f2wOpen, setF2WOpen] = useState(false)
-    const [tournamentDesktopOpen, setTournamentDesktopOpen] = useState(false)
-    const [f2wDesktopOpen, setF2WDesktopOpen] = useState(false)
+    const [group1Open, setGroup1Open] = useState(false)
+    const [group2Open, setGroup2Open] = useState(false)
+    const [oneDesktopOpen, setOneDesktopOpen] = useState(false)
+    const [twoDesktopOpen, setTwoDesktopOpen] = useState(false)
 
 
-    const goHome = useCallback(() => { navigate("/"); setMenuOpen(false) }, [navigate])
     const goDashboard = useCallback(() => { navigate("/dashboard"); setMenuOpen(false) }, [navigate])
-    const goAllTournaments = useCallback(() => { navigate("/all-tournaments"); setMenuOpen(false) }, [navigate])
-    const goCreate = useCallback(() => { navigate("/create"); setMenuOpen(false) }, [navigate])
-    const goJoined = useCallback(() => { navigate("/joined-tournaments"); setMenuOpen(false) }, [navigate])
-    const goMyTournaments = useCallback(() => { navigate("/creator/my-tournaments"); setMenuOpen(false) }, [navigate])
+    const goHome = useCallback(() => { navigate("/"); setMenuOpen(false) }, [navigate])
+
+    const goOne = useCallback(() => { navigate("/one"); setMenuOpen(false) }, [navigate])
+    const goTwo = useCallback(() => { navigate("/two"); setMenuOpen(false) }, [navigate])
+    const goThree = useCallback(() => { navigate("/three"); setMenuOpen(false) }, [navigate])
+    
+    const goFour = useCallback(() => { navigate("/four"); setMenuOpen(false) }, [navigate])
+    const goFive = useCallback(() => { navigate("/five"); setMenuOpen(false) }, [navigate])
+    const goSix = useCallback(() => { navigate("/six"); setMenuOpen(false) }, [navigate])
+
     const goProfile = useCallback(() => { navigate("/profile"); setMenuOpen(false) }, [navigate])
 
-    const goAllF2WTournaments = useCallback(() => { navigate("/all-f2w-tournaments"); setMenuOpen(false) }, [navigate])
-    const goCreatorsTournaments = useCallback(() => { navigate("/follow-to-win/matches"); setMenuOpen(false) }, [navigate])
-    const goFollowToWinMatches = useCallback(() => { navigate("/follow-to-win/matches"); setMenuOpen(false) }, [navigate])
-    const goCreateFTW = useCallback(() => { navigate("/follow-to-win/create"); setMenuOpen(false) }, [navigate])
-    const goF2WJoined = useCallback(() => { navigate("/follow-to-win/joined-tournaments"); setMenuOpen(false) }, [navigate])
-    const goF2WMyTournaments = useCallback(() => { navigate("/follow-to-win/creator/my-tournaments"); setMenuOpen(false) }, [navigate])
 
     return (
         <nav className="bg-[#06344d] sticky top-0 z-50 text-white w-full">
@@ -71,32 +70,41 @@ const Sidebar = () => {
                 {/* Tournament desktop dropdown — click based */}
                 <div className='relative inline-flex items-center'>
                     <button
-                        onClick={() => { setTournamentDesktopOpen(prev => !prev); setF2WDesktopOpen(false) }}
+                        onClick={() => { setOneDesktopOpen(prev => !prev); setTwoDesktopOpen(false) }}
                         className='font-semibold text-lg cursor-pointer hover:scale-105 duration-300 transition-all'
                     >
-                        Tournament
+                        Group 1
                     </button>
-                    {tournamentDesktopOpen && (
+                    {oneDesktopOpen && (
                         <div className='absolute left-1/2 -translate-x-1/2 top-full flex items-center flex-col gap-2 bg-sky-900 border-2 border-sky-950 p-4 rounded-md min-w-[220px] max-w-[90vw] z-50'>
-                            {canViewDashboard && (
-                                <div onClick={() => { goAllTournaments(); setTournamentDesktopOpen(false) }} className='font-semibold text-lg cursor-pointer hover:scale-110 duration-300 transition-all'>
-                                    All
-                                </div>
-                            )}
-                            <div onClick={() => { goCreate(); setTournamentDesktopOpen(false) }} className={`font-semibold text-[16px] cursor-pointer hover:scale-105 duration-300 transition-all ${!isAuth && "hidden"}`}>
-                                Create
+
+                            <div
+                                onClick={() => {
+                                    goOne();
+                                    setOneDesktopOpen(false)
+                                }}
+                                className='font-semibold text-lg cursor-pointer hover:scale-110 duration-300 transition-all'>
+                                One
                             </div>
-                            <div onClick={() => { goHome(); setTournamentDesktopOpen(false) }} className='font-semibold text-[16px] cursor-pointer hover:scale-105 duration-300 transition-all'>
-                                Tournaments
+
+                            <div
+                                onClick={() => {
+                                    goTwo();
+                                    setOneDesktopOpen(false)
+                                }}
+                                className={`font-semibold text-[16px] cursor-pointer hover:scale-105 duration-300 transition-all`}
+                            >
+                                Two
                             </div>
-                            <div onClick={() => { goJoined(); setTournamentDesktopOpen(false) }} className={`font-semibold text-[16px] cursor-pointer hover:scale-105 duration-300 transition-all ${!isAuth && "hidden"}`}>
-                                Joined Tournaments
-                            </div>
-                            <div onClick={() => { goMyTournaments(); setTournamentDesktopOpen(false) }} className={`font-semibold text-[16px] cursor-pointer hover:scale-105 duration-300 transition-all ${!isAuth && "hidden"}`}>
-                                My Tournaments
-                            </div>
-                            <div onClick={() => { HandleLogout(); setTournamentDesktopOpen(false) }} className={`font-semibold text-[16px] cursor-pointer hover:scale-105 duration-300 transition-all ${isAuth && "hidden"}`}>
-                                Login
+
+                            <div
+                                onClick={() => {
+                                    goThree();
+                                    setOneDesktopOpen(false)
+                                }}
+                                className={`font-semibold text-[16px] cursor-pointer hover:scale-105 duration-300 transition-all`}
+                            >
+                                Three
                             </div>
                         </div>
                     )}
@@ -105,37 +113,41 @@ const Sidebar = () => {
                 {/* Follow To Win desktop dropdown — click based */}
                 <div className='relative inline-flex items-center'>
                     <button
-                        onClick={() => { setF2WDesktopOpen(prev => !prev); setTournamentDesktopOpen(false) }}
+                        onClick={() => { setTwoDesktopOpen(prev => !prev); setOneDesktopOpen(false) }}
                         className='font-semibold text-lg cursor-pointer hover:scale-105 duration-300 transition-all'
                     >
-                        Follow To Win
+                        Group 2
                     </button>
-                    {f2wDesktopOpen && (
+                    {twoDesktopOpen && (
                         <div className='absolute left-1/2 -translate-x-1/2 top-full flex items-center flex-col gap-2 bg-sky-900 border-2 border-sky-950 p-4 rounded-md min-w-[220px] max-w-[90vw] z-50'>
-                            {canViewDashboard && (
-                                <div onClick={() => { goAllF2WTournaments(); setF2WDesktopOpen(false) }} className='font-semibold text-lg cursor-pointer hover:scale-110 duration-300 transition-all'>
-                                    All
-                                </div>
-                            )}
-                            {creatorAccess && (
-                                <div onClick={() => { goCreateFTW(); setF2WDesktopOpen(false) }} className={`font-semibold text-[16px] cursor-pointer hover:scale-105 duration-300 transition-all ${!isAuth && "hidden"}`}>
-                                    Create
-                                </div>
-                            )}
-                            <div onClick={() => { goFollowToWinMatches(); setF2WDesktopOpen(false) }} className='font-semibold text-[16px] cursor-pointer hover:scale-105 duration-300 transition-all'>
-                                F2W Tournaments
+
+                            <div
+                                onClick={() => {
+                                    goAllF2WTournaments();
+                                    setTwoDesktopOpen(false)
+                                }}
+                                className='font-semibold text-lg cursor-pointer hover:scale-110 duration-300 transition-all'>
+                                One
                             </div>
-                            <div onClick={() => { goF2WJoined(); setF2WDesktopOpen(false) }} className={`font-semibold text-[16px] cursor-pointer hover:scale-105 duration-300 transition-all ${!isAuth && "hidden"}`}>
-                                Joined Tournaments
+
+                            <div
+                                onClick={() => {
+                                    goAllF2WTournaments();
+                                    setTwoDesktopOpen(false)
+                                }}
+                                className='font-semibold text-lg cursor-pointer hover:scale-110 duration-300 transition-all'>
+                                Two
                             </div>
-                            {creatorAccess && (
-                                <div onClick={() => { goF2WMyTournaments(); setF2WDesktopOpen(false) }} className={`font-semibold text-[16px] cursor-pointer hover:scale-105 duration-300 transition-all ${!isAuth && "hidden"}`}>
-                                    My Tournaments
-                                </div>
-                            )}
-                            <div onClick={() => { HandleLogout(); setF2WDesktopOpen(false) }} className={`font-semibold text-[16px] cursor-pointer hover:scale-105 duration-300 transition-all ${isAuth && "hidden"}`}>
-                                Login
+
+                            <div
+                                onClick={() => {
+                                    goAllF2WTournaments();
+                                    setTwoDesktopOpen(false)
+                                }}
+                                className='font-semibold text-lg cursor-pointer hover:scale-110 duration-300 transition-all'>
+                                Three
                             </div>
+
                         </div>
                     )}
                 </div>
@@ -169,54 +181,54 @@ const Sidebar = () => {
             {menuOpen && (
                 <div className="flex min-[600px]:hidden flex-col bg-[#06344d] border-t border-sky-900 pb-4 px-4 gap-1">
 
-                    {canViewDashboard && (
-                        <div onClick={goDashboard} className='font-semibold text-lg cursor-pointer py-2 border-b border-sky-900'>
-                            Dashboard
-                        </div>
-                    )}
+
+                    <div
+                        onClick={goDashboard}
+                        className='font-semibold text-lg cursor-pointer py-2 border-b border-sky-900'
+                    >
+                        Dashboard
+                    </div>
+
 
                     <div>
                         <button
-                            onClick={() => setTournamentOpen((prev) => !prev)}
+                            onClick={() => setGroup1Open((prev) => !prev)}
                             className='w-full text-left font-semibold text-lg cursor-pointer py-2 border-b border-sky-900 flex justify-between items-center'
                         >
-                            Tournament
-                            <span className={`transition-transform duration-300 ${tournamentOpen ? 'rotate-180' : ''}`}>▾</span>
+                            Group 1
+                            <span className={`transition-transform duration-300 ${group1Open ? 'rotate-180' : ''}`}>▾</span>
                         </button>
-                        {tournamentOpen && (
+                        {group1Open && (
                             <div className='flex flex-col gap-2 pl-4 pt-2 pb-1'>
-                                {canViewDashboard && (
-                                    <div onClick={goAllTournaments} className='font-semibold text-[16px] cursor-pointer py-1'>All</div>
-                                )}
-                                <div onClick={goCreate} className={`font-semibold text-[16px] cursor-pointer py-1 ${!isAuth && "hidden"}`}>Create</div>
-                                <div onClick={goHome} className='font-semibold text-[16px] cursor-pointer py-1'>Tournaments</div>
-                                <div onClick={goJoined} className={`font-semibold text-[16px] cursor-pointer py-1 ${!isAuth && "hidden"}`}>Joined Tournaments</div>
-                                <div onClick={goMyTournaments} className={`font-semibold text-[16px] cursor-pointer py-1 ${!isAuth && "hidden"}`}>My Tournaments</div>
-                                <div onClick={HandleLogout} className={`font-semibold text-[16px] cursor-pointer py-1 ${isAuth && "hidden"}`}>Login</div>
+                                <div onClick={goOne} className='font-semibold text-[16px] cursor-pointer py-1'>One</div>
+
+                                <div onClick={goTwo} className={`font-semibold text-[16px] cursor-pointer py-1`}>Two</div>
+
+                                <div onClick={goThree} className='font-semibold text-[16px] cursor-pointer py-1'>Three</div>
                             </div>
                         )}
                     </div>
 
                     <div>
                         <button
-                            onClick={() => setF2WOpen((prev) => !prev)}
+                            onClick={() => setGroup2Open((prev) => !prev)}
                             className='w-full text-left font-semibold text-lg cursor-pointer py-2 border-b border-sky-900 flex justify-between items-center'
                         >
                             Follow To Win
-                            <span className={`transition-transform duration-300 ${f2wOpen ? 'rotate-180' : ''}`}>▾</span>
+                            <span className={`transition-transform duration-300 ${group2Open ? 'rotate-180' : ''}`}>▾</span>
                         </button>
-                        {f2wOpen && (
+                        {group2Open && (
                             <div className='flex flex-col gap-2 pl-4 pt-2 pb-1'>
                                 {canViewDashboard && (
                                     <div onClick={goAllF2WTournaments} className='font-semibold text-[16px] cursor-pointer py-1'>All</div>
                                 )}
                                 {creatorAccess && (
-                                    <div onClick={goCreateFTW} className={`font-semibold text-[16px] cursor-pointer py-1 ${!isAuth && "hidden"}`}>Create</div>
+                                    <div onClick={goTwoFTW} className={`font-semibold text-[16px] cursor-pointer py-1`}>Create</div>
                                 )}
                                 <div onClick={goFollowToWinMatches} className='font-semibold text-[16px] cursor-pointer py-1'>F2W Tournaments</div>
-                                <div onClick={goF2WJoined} className={`font-semibold text-[16px] cursor-pointer py-1 ${!isAuth && "hidden"}`}>Joined Tournaments</div>
+                                <div onClick={goF2WJoined} className={`font-semibold text-[16px] cursor-pointer py-1`}>Joined Tournaments</div>
                                 {creatorAccess && (
-                                    <div onClick={goF2WMyTournaments} className={`font-semibold text-[16px] cursor-pointer py-1 ${!isAuth && "hidden"}`}>My Tournaments</div>
+                                    <div onClick={goF2WMyTournaments} className={`font-semibold text-[16px] cursor-pointer py-1`}>My Tournaments</div>
                                 )}
                                 <div onClick={HandleLogout} className={`font-semibold text-[16px] cursor-pointer py-1 ${isAuth && "hidden"}`}>Login</div>
                             </div>
